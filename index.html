@@ -1,0 +1,162 @@
+
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<title>~場所から知る清水陽希~</title>
+	<link rel="stylesheet" href="./leaflet.css" />
+	<script src="./jquery-3.6.1.js"></script>
+	<script src="./leaflet.js"></script>
+	<script>
+	
+	$(function(){
+		let map = L.map('map_id', {
+			zoomControl: false,
+			center: [43.910786,144.6615212],
+			zoom: 4
+		});
+		L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+			attribution: "c <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors"
+		}).addTo(map);
+		
+		L.control.zoom({
+position: 'topleft'
+}).addTo(map); 
+
+L.control.scale({
+	maxWidth:200,
+	position:"bottomleft",
+	imperial:false
+      }).addTo(map);
+
+
+		let markerIcon =L.icon({
+		  iconUrl: 'http://www.nowhere.co.jp/blog/wp-content/uploads/2018/07/marker.png',
+		  iconSize:     [32,32],
+		  iconAnchor:   [16,32],
+		  popupAnchor:  [0,-32]
+		});
+		//みのじ
+		let marker1 =L.marker([34.8118794,135.4638335],{icon: markerIcon}).addTo(map);
+		let popupText1="箕面自由学園高校<br>3000人もの受験者を集め、近畿圏の高校で最も人気のある母校。ここに三年間通えてよかった。校内スピーチコンテストベスト16。生徒会長選挙で負けて大号泣した。俺をプレゼン厨にしてくれたグローカルは楽しかった。S特だったのは過去の栄光。。<br><img src='https://www.minkou.jp/images/school_img/4565/minoojiyuugakuenkoukou.jpg'width='120'height='100'>";
+		let popup1 = L.popup({
+		 autoClose: false
+		});
+		popup1.setContent(popupText1);
+		marker1.bindPopup(popup1).openPopup();
+		
+		//豊南
+		let marker2 =L.marker([34.7499359,135.481499],{icon: markerIcon}).addTo(map);
+		let popupText2="豊中市立豊南小学校<br>別にド田舎じゃないけど、うちの学年は1クラス33人しかいなかった。当然クラス替えがないからみんな仲がよかった。なんか分からんけど口喧嘩でイラついて牛乳瓶投げつけたことある。当然クラス替えがないからみんな仲がよかった！！ちなみに22年11月に異臭でニュース沙汰になった。<br><img src='https://www.yomiuri.co.jp/media/2022/11/20221129-OYT1I50072-1.jpg?type=large'width='120'height='100'>";
+		let popup2 = L.popup({
+		 autoClose: false
+		});
+		popup2.setContent(popupText2);
+		marker2.bindPopup(popup2).openPopup();
+		
+		//１２中
+		let marker3 =L.marker([34.7599184,135.4819815],{icon: markerIcon}).addTo(map);
+		let popupText3="豊中市立第十二中学校<br>自分の人格の8割はここで作られたと思う。軽いいじめみたいなんがあって”嫌われる勇気”を読んで応対したり。部長として卓球部を改造したり。同級生の女子から”清水さん”って呼ばれてて悲しかったり。。生徒会をやるとクラス議員をやりたくなって、クラス議員をやると生徒会をやりたくなるのは俺だけなんかな。コメント欄にて意見募集!<br><img src='https://www.img-asp.jp/spot/3422601_1_2500_2700_3.jpg'width='120'height='100'>";
+		let popup3 = L.popup({
+		 autoClose: false
+		});
+		popup3.setContent(popupText3);
+		marker3.bindPopup(popup3).openPopup();
+		
+		//北道院拳法
+		let marker4 =L.marker([34.7500976,135.4744909],{icon: markerIcon}).addTo(map);
+		let popupText4="北道院拳法本部道場<br>小学校6年間通った。中学で興味があった卓球部に入ったことで引退。青帯の二級まで到達。形の戦績は敢闘賞ばかりで、本部道場所属にしては見劣りする結果ではある。組み手の戦績はどの規模間の大会かは忘れたけど、一回ベスト16か8になって優秀選手賞をもらった。<br><img src='a.jpg'width='120'height='100'>";
+		let popup4 = L.popup({
+		 autoClose: false
+		});
+		popup4.setContent(popupText4);
+		marker4.bindPopup(popup4).openPopup();
+		
+		//ラコリーナ
+		let marker5 =L.marker([35.1491797,136.0921437],{icon: markerIcon}).addTo(map);
+		let popupText5="ラコリーナ近江八幡<br>クラブハリエが運営するお菓子屋さん。焼きたてのバームクーヘンが絶品なのはもちろん、ジブリに出てきそうなほど幻想的な景観が魅力。近江ちゃんぽんを食べたあとにここに来るのがおすすめ。高3で4回行った滋賀は思い出深い場所になった。<br><img src='https://static.chunichi.co.jp/image/article/size1/6/c/4/c/6c4ce220723e893d7b12dd2fc10ac1c1_1.jpg'width='120'height='100'>";
+		let popup5 = L.popup({
+		 autoClose: false
+		});
+		popup5.setContent(popupText5);
+		marker5.bindPopup(popup5).openPopup();
+        
+		
+		//ニセコのスキー場
+		let marker6 =L.marker([42.847446,140.6478363],{icon: markerIcon}).addTo(map);
+		let popupText6="ニセコアンヌプリ国際スキー場<br>高校の修学旅行で行った！コロナ真っ只中で人も少なかったし最高のパウダーやった。プライベートでスキー行きたいなと思ってから一回も行ってないからそろそろマジで行きたい。<br><img src='https://annupuri.info/sp/img/winter_50.png'width='120'height='100'>";
+		let popup6 = L.popup({
+		 autoClose: false
+		});
+		popup6.setContent(popupText6);
+		marker6.bindPopup(popup6).openPopup();
+
+        //関西サイクルスポーツセンター
+        let marker7 =L.marker([34.4131425 ,135.5298416],{icon: markerIcon}).addTo(map);
+		let popupText7="関西サイクルスポーツセンター<br>小学生のときは親とめっちゃいった。行き過ぎて自転車のゴールド免許もらった。小6になると親は電動自転車使うようになって、成長と老いを感じた。次は自分が老いを感じる番かな。<br><img src='https://cdn.jalan.jp/jalan/img/6/spot/2016/KL/27216ca3382016202_1.jpg'width='120'height='100'>";
+		let popup7 = L.popup({
+		 autoClose: false
+		});
+		popup7.setContent(popupText7);
+		marker7.bindPopup(popup7).openPopup();
+//滋賀大
+ let marker8 =L.marker([35.277805 ,136.2466261],{icon: markerIcon}).addTo(map);
+		let popupText8="滋賀大学<br>高1で出逢ってからずっと第一志望。データサイエンス学部のAO入試を受けたが、最終選考で必要な共通テスト550点を超えることができなかった。大学のすぐ近くに彦根城があって大学周辺は閑静な雰囲気。<br><img src='https://www.chintaistyle.jp/article/wp-content/uploads/2022/10/b1b66c05ca38dd604083f0a094565f27.jpg'width='120'height='100'>";
+		let popup8 = L.popup({
+		 autoClose: false
+		});
+		popup8.setContent(popupText8);
+		marker8.bindPopup(popup8).openPopup();
+         //会津大
+        let marker9 =L.marker([37.523671  ,139.9391309],{icon: markerIcon}).addTo(map);
+		let popupText9="!会津大学!<br>前期出願校。公立やのに英数理科の三科目で受けれる。出願はしたけど福島という土地柄で家族と揉めてストレスでおかしくなって、受ける気を失せた。二次次第では受かる可能性もあっただけに少し禍根が残る。もちろん今となってはいい思い出。<br><img src='https://u-aizu.ac.jp/files/global-head-01.jpg'width='120'height='100'>";
+		let popup9 = L.popup({
+		 autoClose: false
+		});
+		popup9.setContent(popupText9);
+		marker9.bindPopup(popup9).openPopup();
+	//万里の長城
+        let marker10 =L.marker([40.35  ,116.01],{icon: markerIcon}).addTo(map);
+		let popupText10="!万里の長城!<br>中国の遺跡とか見たり、中国料理食べたりしたい。二本足なら親以外、四本足なら机以外はなんでも食べるっていうジョークがある中国は怖いけど。。<br><img src='https://images.chinahighlights.com/2014/03/the-great-wall6cc48ce91a95_cut_800x500_61.jpg'width='120'height='100'>";
+		let popup10 = L.popup({
+		 autoClose: false
+		});
+		popup10.setContent(popupText10);
+		marker10.bindPopup(popup10).openPopup();
+		//琵琶湖バレイ
+		let marker11 =L.marker([35.12088,135.54242],{icon: markerIcon}).addTo(map);
+		let popupText11="!琵琶湖バレイ!<br>景色多分超きれい。スキー場とかロープウェイとかカフェとか色々あるし楽しそう！<br><img src='https://cdn-news.asoview.com/production/note/1e18efea-9afe-4777-ae02-4ed5a1b5b96c.jpeg'width='120'height='100'>";
+		let popup11 = L.popup({
+		 autoClose: false
+		});
+		popup11.setContent(popupText11);
+		marker11.bindPopup(popup11).openPopup();		
+
+
+
+
+	});	
+	</script>
+	<style>
+	#map_id {
+		height: 500px;
+		width: 1500px;
+	}
+	</style>
+</head>
+<body background="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKJe2rqHIzaALTLLc6pbO0yaiXFllSbb2Scw&usqp=CAU">
+　　<ul>
+　　  <h1 style="text-align:center"><span style="background-color:black"><font color="white">~場所から知る清水陽希~</span></font></h1>	
+      <h3 style="text-align:center"><span style="background-color:black"><font color="white">行ったことない場所は！で囲んでる！</span></font></h3>
+	  <h3 style="text-align:right"><span style="background-color:black"><font color="white">ワートリの小南桐絵ちゃん</span></font></h3>
+	  <h2 style="text-align:center"><span style="background-color:white"><font color="red">コメントを下記フォームから大募集!</span></font></h1>	
+　　</ul>
+</html>
+	<div id="map_id"></div>
+</body>
+<footer>
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScCj86n6m2a_DmOWa8fz9w_8p9THGb0HxwYsy9nqupITZekGg/viewform" width="100%" height="807" frameborder="0" marginheight="0" marginwidth="0">読み込んでいます…</iframe>
+</footer>
+</html>e
